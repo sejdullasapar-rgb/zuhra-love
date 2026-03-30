@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Кешірім 💔</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+h1 {
+    margin-top: 100px;
+    font-size: 40px;
+}
+
+p {
+    font-size: 20px;
+    margin: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #00c853;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #d50000;
+    color: white;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1>Зухрам, мені кешіресің бе? 💔</h1>
+
+<p>
+Мен сені ренжітіп алдым...  
+Шынымен кешірім сұраймын 😔  
+Сен мен үшін өте маңыздысың ❤️
+</p>
+
+<button id="yes">Иә ❤️</button>
+<button id="no">Жоқ 😢</button>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+
+// Жоқ кнопкасы қашады
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Иә → WhatsApp
+document.getElementById("yes").onclick = function() {
+    window.location.href = "https://wa.me/77072760267"; // НОМЕРІҢДІ ОСЫ ЖЕРГЕ ЖАЗ
+};
+
+// Жүректер анимациясы
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
