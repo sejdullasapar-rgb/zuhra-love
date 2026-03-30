@@ -2,37 +2,63 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<title>Кешірім 💔</title>
+<title>Кешірім ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
 body {
     margin: 0;
-    padding: 0;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
     height: 100vh;
     overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    /* 📸 ФОН (ӨЗ ФОТОҢДЫ ОСЫ ЖЕРГЕ ҚОЙ) */
+    background: url("https://photos.app.goo.gl/hWw7pJtX3d2rRw39A");
+    background-size: cover;
+    background-position: center;
+
+    font-family: 'Montserrat', sans-serif;
     color: white;
 }
 
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.container {
+    z-index: 2;
+    text-align: center;
+}
+
 h1 {
-    margin-top: 100px;
-    font-size: 40px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 70px;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease-in;
 }
 
 p {
-    font-size: 20px;
-    margin: 20px;
+    font-size: 18px;
+    max-width: 500px;
+    animation: fadeIn 3s ease-in;
 }
 
+/* buttons */
 button {
     padding: 15px 30px;
-    font-size: 18px;
-    margin: 15px;
+    margin: 10px;
     border: none;
     border-radius: 12px;
     cursor: pointer;
+    font-size: 18px;
     transition: 0.3s;
 }
 
@@ -41,86 +67,128 @@ button {
     color: white;
 }
 
-#yes:hover {
-    transform: scale(1.1);
-}
-
 #no {
     background: #d50000;
     color: white;
     position: absolute;
 }
 
+button:hover {
+    transform: scale(1.1);
+}
+
+/* 💌 animation */
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+    opacity: 0;
+    animation: showMsg 4s forwards;
+}
+
+@keyframes showMsg {
+    0% {opacity: 0; transform: translateY(20px);}
+    100% {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* hearts */
 .heart {
     position: absolute;
-    color: red;
-    font-size: 24px;
-    animation: float 5s linear infinite;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: float 6s linear infinite;
 }
 
 @keyframes float {
-    from {
-        transform: translateY(100vh);
-        opacity: 1;
-    }
-    to {
-        transform: translateY(-10vh);
-        opacity: 0;
-    }
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* 💍 surprise screen */
+#surprise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+}
+
+#surprise h2 {
+    font-size: 50px;
+    color: pink;
 }
 </style>
-
 </head>
+
 <body>
 
-<h1>Зухрам, мені кешіресің бе? 💔</h1>
-
-<p>
-Мен сені ренжітіп алдым...  
-Шынымен кешірім сұраймын 😔  
-Сен мен үшін өте маңыздысың ❤️
-</p>
-
-<button id="yes">Иә ❤️</button>
-<button id="no">Жоқ 😢</button>
-
+<!-- 🎵 MUSIC -->
 <audio autoplay loop>
-    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
 </audio>
 
+<div class="container">
+    <h1>Зухрам ❤️</h1>
+
+    <p>Мен сені ренжітіп алдым...  
+    Шын жүректен кешірім сұраймын 😔  
+    Сен мен үшін бәрінен маңыздысың ❤️</p>
+
+    <div class="message">💌 Мен сені шынымен жақсы көремін...</div>
+
+    <button id="yes">Иә ❤️</button>
+    <button id="no">Жоқ 😢</button>
+</div>
+
+<!-- 💍 SURPRISE SCREEN -->
+<div id="surprise">
+    <h2>💍 Рахмет! Сен мені кешірдің ❤️</h2>
+    <p>Мен сені бағалаймын 💖</p>
+</div>
+
 <script>
-const noBtn = document.getElementById("no");
 
-// Жоқ кнопкасы қашады
-noBtn.addEventListener("mouseover", () => {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 50);
-
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
-});
-
-// Иә → WhatsApp
+// ❤️ YES → WhatsApp + surprise screen
 document.getElementById("yes").onclick = function() {
-    window.location.href = "https://wa.me/77072760267"; // НОМЕРІҢДІ ОСЫ ЖЕРГЕ ЖАЗ
+    document.getElementById("surprise").style.display = "flex";
+
+    setTimeout(() => {
+        window.location.href =
+        "https://wa.me/77072760267?text=мен%20сені%20кешірем❤️";
+    }, 3000);
 };
 
-// Жүректер анимациясы
+// 😏 NO button escape
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+// ❤️ hearts
 function createHeart() {
     const heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "❤️";
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = Math.random() * 20 + 20 + "px";
-
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
     document.body.appendChild(heart);
 
-    setTimeout(() => {
-        heart.remove();
-    }, 5000);
+    setTimeout(() => heart.remove(), 6000);
 }
-
 setInterval(createHeart, 300);
+
 </script>
 
 </body>
